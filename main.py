@@ -1,9 +1,9 @@
-import os,random
+import json, os, random
 f=os.listdir('/input')[0]
 w=open('/output/'+f[:-3]+'.out','w')
 for l in open('/input/'+f):
  if l>' ':
-  c=eval(l);p=c['clicks_per_second'];d=c['duration_seconds'];r=c['rhythm'];v=c.get('variability',0);T=1000/p;n=int(p*d+1e-9);G=random.Random(c['seed']);k=v*3**.5
+  c=json.loads(l);p=c['clicks_per_second'];d=c['duration_seconds'];r=c['rhythm'];v=c.get('variability',0);T=1000/p;n=int(p*d+1e-9);G=random.Random(c['seed']);k=v*3**.5
   if r=='bursty':
    a=[];m=n
    while m>20:b=min(G.randint(3,20),m-3);a+=[T/2*(1+k*(2*G.random()-1)) for _ in range(~-b)];a+=[T*(b+1)/2];m-=b
